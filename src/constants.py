@@ -1,0 +1,3 @@
+APP_NAME = "Downloads Organizer"
+WINDOW_SIZE = "820x560"
+MIN_WINDOW_SIZE = (680, 440)
