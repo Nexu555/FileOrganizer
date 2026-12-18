@@ -31,4 +31,25 @@ This repository currently has no license granting permission to reuse or redistr
 
 ## Project structure
 
-The app is split into small modules under `src/`: folder scanning, categories, file moves, undo, formatting, settings, and UI components.
+The app is split into small modules under `src/`:
+
+```text
+src/
+  main.py
+  app.py
+  constants.py
+  models.py
+  settings.py
+  organizer/
+    categories.py
+    formatting.py
+    mover.py
+    paths.py
+    scanner.py
+    undo.py
+  ui/
+    dialogs.py
+    table.py
+    theme.py
+    window.py
+```
