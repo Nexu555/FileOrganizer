@@ -20,7 +20,7 @@ To build an EXE with GitHub Actions, open **Actions → Build Windows EXE → Ru
 You can also build locally on Windows with Python:
 
 1. Install PyInstaller: `python -m pip install pyinstaller==6.22.3`
-2. Run: `pyinstaller --noconfirm --clean --onefile --windowed --name DownloadsOrganizer src/main.py`
+2. Run: `pyinstaller --noconfirm --clean --onefile --windowed --paths . --name DownloadsOrganizer src/main.py`
 3. Find the executable at `dist/DownloadsOrganizer.exe`.
 
 ## Windows warning
