@@ -1,35 +1,34 @@
-# Porządek w Pobranych
+# Downloads Organizer
 
-Mała aplikacja dla Windows, która pomaga uporządkować folder z pobranymi plikami. Pokazuje podgląd kategorii, zanim cokolwiek przeniesie.
+A small Windows desktop app that sorts files in a folder into type-based subfolders. It previews the plan first, asks before moving anything, avoids overwriting files, and can undo the most recent operation.
 
-## Co robi
+## Features
 
-- grupuje pliki bezpośrednio w wybranym folderze według typu: obrazy, dokumenty, wideo, audio, archiwa, instalatory, kod i pozostałe;
-- pokazuje podgląd oraz liczbę i rozmiar plików;
-- przenosi pliki dopiero po kliknięciu przycisku i potwierdzeniu;
-- nie usuwa plików ani nie skanuje podfolderów;
-- zachowuje pliki o tej samej nazwie, dopisując numer przy kolizji;
-- pozwala cofnąć ostatnie porządkowanie, o ile przeniesione pliki nadal są na miejscu.
+- Groups top-level files into Images, Documents, Video, Audio, Archives, Installers, Code, and Other.
+- Shows the preview, file count, and total size before changes.
+- Moves files only after confirmation; it never deletes files or scans subfolders.
+- Keeps same-named files by adding a number to the new filename.
+- Can undo the last batch while the moved files are still present.
+- Works locally and does not connect to the internet.
 
-## Pobieranie
+## Download
 
-Gotowy plik dla Windows będzie dostępny w zakładce **Releases** po opublikowaniu wydania. Na tym etapie repozytorium zawiera kod źródłowy i konfigurację budowania; nie ma jeszcze wydania ani gotowego pliku EXE.
+The repository has source code and a Windows build workflow. It does not have a published executable yet.
 
-Aby zbudować EXE ręcznie na Windows z Pythonem:
+To build an EXE with GitHub Actions, open **Actions → Build Windows EXE → Run workflow** and download the `DownloadsOrganizer-Windows` artifact from that run. To publish an EXE in **Releases**, create a tag such as `v0.1.0`; the workflow builds the executable and attaches it to that release.
 
-1. Otwórz terminal w katalogu projektu.
-2. Uruchom: `python -m pip install pyinstaller==6.22.3`
-3. Uruchom: `pyinstaller --noconfirm --clean --onefile --windowed --name PobranePorzadek main.py`
-4. Plik znajdziesz w `dist/PobranePorzadek.exe`.
+You can also build locally on Windows with Python:
 
-GitHub Actions może też zbudować plik. Wybierz **Actions → Build Windows EXE → Run workflow**, aby otrzymać artefakt z kompilacji. Aby utworzyć wydanie do pobrania z Releases, dodaj tag zaczynający się od `v`, na przykład `v0.1.0`.
+1. Install PyInstaller: `python -m pip install pyinstaller==6.22.3`
+2. Run: `pyinstaller --noconfirm --clean --onefile --windowed --name DownloadsOrganizer src/main.py`
+3. Find the executable at `dist/DownloadsOrganizer.exe`.
 
-## Ostrzeżenie Windows
+## Windows warning
 
-Windows może pokazać ostrzeżenie SmartScreen dla nowego lub niepodpisanego pliku EXE, ponieważ nie ma on jeszcze rozpoznanej reputacji wydawcy. Nie wynika to z braku licencji do kodu. Samo ostrzeżenie nie potwierdza ani bezpieczeństwa, ani złośliwości programu. Przed uruchomieniem sprawdź źródło i kod. [Microsoft wyjaśnia działanie reputacji SmartScreen](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+Windows SmartScreen may show a warning for a new or unsigned executable that does not yet have recognized publisher reputation. This is unrelated to whether the source code has a software license. The warning alone does not establish that a file is safe or malicious. Review the source before running a build. [Microsoft explains SmartScreen reputation](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
 
-Projekt nie ma obecnie wybranej licencji do ponownego użycia kodu. Publikacja plików w publicznym repozytorium nie oznacza automatycznie zgody na ich kopiowanie lub dalszą dystrybucję.
+This repository currently has no license granting permission to reuse or redistribute its source code.
 
-## Kod źródłowy
+## Project structure
 
-Aplikacja używa biblioteki standardowej Pythona i Tkinter. Nie łączy się z internetem i nie wysyła plików poza komputer.
+The app is split into small modules under `src/`: folder scanning, categories, file moves, undo, formatting, settings, and UI components.
