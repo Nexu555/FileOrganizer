@@ -1,0 +1,42 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v7
+
+      - name: Przygotuj Pythona
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Zbuduj plik EXE
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pyinstaller==6.22.3
+          pyinstaller --noconfirm --clean --onefile --windowed --name PobranePorzadek main.py
+
+      - name: Udostępnij plik do pobrania
+        uses: actions/upload-artifact@v7
+        with:
+          name: PobranePorzadek-Windows
+          path: dist/PobranePorzadek.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Opublikuj wydanie
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$env:GITHUB_REF_NAME" "dist/PobranePorzadek.exe" --title "Porządek w Pobranych $env:GITHUB_REF_NAME" --generate-notes
