@@ -78,7 +78,7 @@ class OrganizerApp:
         ttk.Button(folder_row, text="Wybierz folder…", command=self.choose_folder).pack(side="right")
 
         columns = ("category", "size")
-        self.table = ttk.Treeview(outer, columns=columns, show="headings", selectmode="browse")
+        self.table = ttk.Treeview(outer, columns=columns, show="tree headings", selectmode="browse")
         self.table.heading("category", text="Kategoria")
         self.table.heading("size", text="Rozmiar")
         self.table.column("#0", width=400, anchor="w")
